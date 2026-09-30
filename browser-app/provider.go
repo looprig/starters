@@ -36,7 +36,7 @@ import (
 //	LOOPRIG_CONTEXT_WINDOW  optional; the model's context window in tokens (default 128000)
 type providerConfig struct {
 	Provider, Model, APIKey, BaseURL, APIFormat string
-	ContextWindow                               int
+	ContextWindow                               uint64
 }
 
 func providerFromEnv() (providerConfig, error) {
@@ -49,8 +49,8 @@ func providerFromEnv() (providerConfig, error) {
 		ContextWindow: 128_000,
 	}
 	if raw := os.Getenv("LOOPRIG_CONTEXT_WINDOW"); raw != "" {
-		n, err := strconv.Atoi(raw)
-		if err != nil || n <= 0 {
+		n, err := strconv.ParseUint(raw, 10, 64)
+		if err != nil || n == 0 {
 			return cfg, fmt.Errorf("LOOPRIG_CONTEXT_WINDOW must be a positive integer, got %q", raw)
 		}
 		cfg.ContextWindow = n
