@@ -1,0 +1,53 @@
+name: Latest drift
+
+# Weekly: move every github.com/looprig/* requirement and the @looprig npm
+# packages to their latest releases, then build and test. Nothing is
+# committed; a red run means a starter no longer composes against @latest and
+# needs a re-pin (or an upstream fix) before the next release wave closes.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  latest:
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [cli-agent, browser-app]
+    runs-on: ubuntu-latest
+    env:
+      GOWORK: "off"
+    defaults:
+      run:
+        working-directory: ${{ matrix.module }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: ${{ matrix.module }}/go.mod
+      - uses: actions/setup-node@v7
+        if: matrix.module == 'browser-app'
+        with:
+          node-version: 22
+      - name: SPA against the latest @looprig packages
+        if: matrix.module == 'browser-app'
+        working-directory: browser-app/web
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-audit --no-fund @looprig/client@latest @looprig/react@latest
+          npm ls @looprig/client @looprig/react
+          npm run typecheck && npm run build
+      - name: Move every Looprig requirement to @latest
+        run: |
+          deps=$(go list -m -f '{{if and (not .Main) (not .Indirect)}}{{.Path}}@latest{{end}}' all | grep '^github.com/looprig/')
+          echo "$deps"
+          go get $deps
+          go mod tidy
+          git diff --stat -- go.mod
+      - run: go vet ./...
+      - run: go test -race ./...
