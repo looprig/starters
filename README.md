@@ -11,7 +11,7 @@ go run golang.org/x/tools/cmd/gonew@latest github.com/looprig/starters/browser-a
 
 | Starter | What it is | Built on |
 |---|---|---|
-| [`cli-agent`](cli-agent/) | A terminal coding assistant: file tools on your repository, reads allowed, every write approved at the prompt, resumable sessions on local disk. | `harness` (`loop.WithWorkspaceAccess`), `tools`, `fsstore`, `llm` |
+| [`cli-agent`](cli-agent/) | A terminal coding assistant: file tools on your repository, reads allowed, writes approved at the prompt (or "always" for the run), resumable sessions on local disk. | `harness` (`loop.WithWorkspaceAccess`), `tools`, `fsstore`, `llm` |
 | [`browser-app`](browser-app/) | A multi-user web app in one process: sign in, create sessions, live streamed text, reasoning and tool steps, approve writes in the browser, restart and restore. | `stack` (Factory + in-process Host), `tools`, `@looprig/client` + `@looprig/react` |
 
 Both run **without a key** (a scripted model from `inference/inferencetest`),
