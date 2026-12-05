@@ -28,7 +28,7 @@ module and no `go.work`; never add either.
 ## Verifying
 
 ```sh
-GOWORK=off GOTOOLCHAIN=go1.26.9 make check
+GOWORK=off GOTOOLCHAIN=go1.26.11 make check
 make gonew-smoke    # after committing: templates HEAD
 ```
 

@@ -26,7 +26,7 @@ one sitting. It is a starting point to copy and change, not a library.
 
 ## Get it
 
-Requires Go 1.26.9 or later.
+Requires Go 1.26.11 or later.
 
 ```sh
 go run golang.org/x/tools/cmd/gonew@latest github.com/looprig/starters/cli-agent example.com/myapp

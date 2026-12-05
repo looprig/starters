@@ -1,16 +1,16 @@
 module github.com/looprig/starters/browser-app
 
-go 1.26.9
+go 1.26.11
 
 require (
-	github.com/looprig/core v0.13.2
-	github.com/looprig/fsstore v0.6.2
-	github.com/looprig/harness v0.45.2
-	github.com/looprig/host v0.18.1
-	github.com/looprig/inference v0.15.2
-	github.com/looprig/llm v0.16.1
-	github.com/looprig/stack v0.1.2
-	github.com/looprig/tools v0.15.2
+	github.com/looprig/core v0.13.4
+	github.com/looprig/fsstore v0.6.4
+	github.com/looprig/harness v0.45.3
+	github.com/looprig/host v0.18.2
+	github.com/looprig/inference v0.15.3
+	github.com/looprig/llm v0.16.2
+	github.com/looprig/stack v0.1.3
+	github.com/looprig/tools v0.15.3
 )
 
 require (
@@ -24,14 +24,14 @@ require (
 	github.com/google/go-tdx-guest v0.3.1 // indirect
 	github.com/google/logger v1.1.2 // indirect
 	github.com/google/uuid v1.6.0 // indirect
-	github.com/gorilla/websocket v1.5.3 // indirect
+	github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4 // indirect
 	github.com/josharian/intern v1.0.0 // indirect
 	github.com/jpillora/backoff v1.0.0 // indirect
-	github.com/looprig/credentials v0.3.1 // indirect
-	github.com/looprig/factory v0.16.1 // indirect
-	github.com/looprig/secrets v0.2.4 // indirect
-	github.com/looprig/sessionstore v0.15.1 // indirect
-	github.com/looprig/storage v0.9.1 // indirect
+	github.com/looprig/credentials v0.3.2 // indirect
+	github.com/looprig/factory v0.16.2 // indirect
+	github.com/looprig/secrets v0.2.6 // indirect
+	github.com/looprig/sessionstore v0.15.3 // indirect
+	github.com/looprig/storage v0.9.3 // indirect
 	github.com/mailru/easyjson v0.9.2 // indirect
 	github.com/maypok86/otter/v2 v2.3.0 // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect

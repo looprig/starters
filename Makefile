@@ -8,7 +8,7 @@ MODULES := cli-agent browser-app
 
 GOWORK ?= off
 GO := GOWORK=$(GOWORK) go
-GOFMT := $(shell GOTOOLCHAIN=go1.26.9 $(GO) env GOROOT)/bin/gofmt
+GOFMT := $(shell GOTOOLCHAIN=go1.26.11 $(GO) env GOROOT)/bin/gofmt
 PIPEFAIL := set -o pipefail;
 
 .PHONY: check test vet fmt fmt-check staticcheck tidy-check build web gonew-smoke

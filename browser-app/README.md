@@ -30,7 +30,7 @@ flowchart LR
 
 ## Get it
 
-Requires Go 1.26.9 or later and Node 22 or later.
+Requires Go 1.26.11 or later and Node 22 or later.
 
 ```sh
 go run golang.org/x/tools/cmd/gonew@latest github.com/looprig/starters/browser-app example.com/myapp
